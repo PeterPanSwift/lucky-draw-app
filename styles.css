@@ -1,0 +1,578 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(to bottom, #fdf2f8, #faf5ff);
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    padding: 1.5rem;
+    min-height: 100vh;
+}
+
+.main-content {
+    text-align: center;
+    max-width: 64rem;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.star {
+    font-size: 2rem;
+    animation: pulse 2s infinite;
+}
+
+.header h1 {
+    font-size: 2.25rem;
+    font-weight: bold;
+    background: linear-gradient(to right, #ec4899, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Upload Card */
+.upload-card {
+    background: white;
+    border: 4px solid #fbcfe8;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.upload-card:hover {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+.upload-area {
+    cursor: pointer;
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.upload-area.dragging {
+    background-color: #fdf2f8;
+    border: 2px dashed #f472b6;
+}
+
+.upload-label {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.upload-icon {
+    width: 6rem;
+    height: 6rem;
+    background-color: #fce7f3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 3rem;
+    transition: background-color 0.3s ease;
+}
+
+.upload-area:hover .upload-icon {
+    background-color: #fbcfe8;
+}
+
+.upload-text {
+    font-size: 1.125rem;
+    color: #4b5563;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.upload-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.hidden-input {
+    display: none;
+}
+
+/* Settings Card */
+.settings-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.draw-count-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.draw-count-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f0f9ff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.draw-count-input {
+    width: 4rem;
+    padding: 0.5rem;
+    border: 2px solid #3b82f6;
+    border-radius: 0.5rem;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.draw-count-input:focus {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.draw-count-unit {
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.75rem;
+    border-radius: 9999px;
+    transition: background-color 0.3s ease;
+}
+
+.remove-winner-label {
+    background-color: #fdf2f8;
+}
+
+.remove-winner-label:hover {
+    background-color: #fce7f3;
+}
+
+.filter-duplicates-label {
+    background-color: #faf5ff;
+}
+
+.filter-duplicates-label:hover {
+    background-color: #f3e8ff;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+}
+
+.checkbox-label span {
+    color: #374151;
+}
+
+.name-field-select {
+    padding: 0.75rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 9999px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.name-field-select:focus {
+    border-color: #8b5cf6;
+}
+
+/* Messages */
+.loading-message {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    color: #8b5cf6;
+    animation: bounce 1s infinite;
+}
+
+.error-message {
+    margin-top: 1rem;
+    color: #ef4444;
+    background-color: #fef2f2;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #fecaca;
+}
+
+/* Participants Info */
+.participants-info {
+    margin-top: 1.5rem;
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.participants-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.gift-icon {
+    font-size: 1.25rem;
+}
+
+.participants-content p {
+    color: #4b5563;
+}
+
+.participants-content .count {
+    color: #ec4899;
+    font-weight: bold;
+}
+
+.participants-content .winners-count {
+    color: #8b5cf6;
+    font-weight: bold;
+}
+
+.participants-content .duplicates-count {
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+/* Action Buttons */
+.action-buttons {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.draw-button {
+    padding: 1rem 2rem;
+    border-radius: 9999px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: scale(1);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(to right, #ec4899, #8b5cf6);
+}
+
+.draw-button:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.draw-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+.reset-button {
+    padding: 1rem 2rem;
+    background: #6b7280;
+    color: white;
+    border-radius: 9999px;
+    font-weight: bold;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: scale(1);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: #4b5563;
+    transform: scale(1.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Drawing Animation */
+.drawing-animation {
+    margin-top: 2rem;
+}
+
+.dice {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    animation: spin 1s linear infinite;
+}
+
+.drawing-animation p {
+    font-size: 1.125rem;
+    color: #8b5cf6;
+}
+
+/* Winner Display */
+.winner-display {
+    margin-top: 2rem;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.winner-card {
+    background: linear-gradient(to right, #fce7f3, #f3e8ff);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.winner-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.crown {
+    font-size: 2rem;
+}
+
+.winner-header h2 {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: #8b5cf6;
+}
+
+.winner-info {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+.winner-info p {
+    color: #374151;
+    margin-bottom: 0.75rem;
+}
+
+.winner-info .field-name {
+    font-weight: 500;
+    color: #8b5cf6;
+}
+
+/* Multiple Winners Display */
+.winners-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    margin-top: 1rem;
+}
+
+.single-winner {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    border: 2px solid #fbbf24;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.single-winner h4 {
+    color: #f59e0b;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.single-winner p {
+    color: #374151;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.single-winner .field-name {
+    font-weight: 500;
+    color: #8b5cf6;
+}
+
+/* Winners History */
+.winners-history {
+    margin-top: 3rem;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.award {
+    font-size: 1.5rem;
+}
+
+.history-header h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #374151;
+}
+
+.history-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.history-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.history-item:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.history-item p {
+    color: #4b5563;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.history-item .field-name {
+    font-weight: 500;
+    color: #ec4899;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Animations */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    53%,
+    80%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    40%,
+    43% {
+        transform: translate3d(0, -30px, 0);
+    }
+
+    70% {
+        transform: translate3d(0, -15px, 0);
+    }
+
+    90% {
+        transform: translate3d(0, -4px, 0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .header h1 {
+        font-size: 1.75rem;
+    }
+
+    .upload-card {
+        padding: 1.5rem;
+    }
+
+    .settings-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .draw-count-row {
+        margin-top: 1rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .history-grid,
+    .winners-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .draw-count-input {
+        width: 3rem;
+    }
+}
