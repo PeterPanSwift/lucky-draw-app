@@ -15,7 +15,19 @@
 
 ## 🚀 線上使用
 
-**立即使用**: [https://peterpanswift.github.io/lucky-draw-app/](https://peterpanswift.github.io/lucky-draw-app/)
+**⚠️ 需要手動啟用 GitHub Pages**
+
+請依照以下步驟啟用：
+
+### 📋 啟用步驟：
+1. 前往 [儲存庫設定](https://github.com/PeterPanSwift/lucky-draw-app/settings/pages)
+2. 在 **Source** 選擇：`Deploy from a branch`
+3. 選擇分支：`main` 
+4. 選擇資料夾：`/ (root)`
+5. 點擊 **Save**
+
+### 🌐 啟用後網址：
+**https://peterpanswift.github.io/lucky-draw-app/**
 
 ## 🛠️ 本地運行
 
@@ -52,6 +64,18 @@
 - **響應式設計**：支援各種螢幕尺寸
 - **現代瀏覽器**：支援所有主流瀏覽器
 
+## 📁 檔案結構
+
+```
+lucky-draw-app/
+├── index.html          # 主頁面
+├── styles.css         # 樣式檔案
+├── script.js          # JavaScript 功能
+├── sample.csv         # 示例資料
+├── README.md          # 說明文件
+└── LICENSE           # 授權條款
+```
+
 ## 📄 授權
 
 本專案採用 MIT 授權條款 - 詳見 [LICENSE](LICENSE) 檔案
@@ -60,7 +84,13 @@
 
 歡迎提交 Issue 和 Pull Request！
 
+## 🚨 重要提醒
+
+**目前 GitHub Pages 尚未啟用，需要手動設定**
+
+請點擊 [這裡](https://github.com/PeterPanSwift/lucky-draw-app/settings/pages) 前往設定頁面啟用 GitHub Pages。
+
 ---
 
-**開發者**: [PeterPanSwift](https://github.com/PeterPanSwift)
+**開發者**: [PeterPanSwift](https://github.com/PeterPanSwift)  
 **建立時間**: 2025年9月
