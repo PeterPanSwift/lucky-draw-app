@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸運抽獎時間</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://unpkg.com/lodash@4.17.21/lodash.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <span class="star">⭐</span>
+                <h1>幸運抽獎時間</h1>
+                <span class="star">⭐</span>
+            </div>
+
+            <!-- File Upload Area -->
+            <div class="upload-card">
+                <div class="upload-area" id="uploadArea">
+                    <label for="fileInput" class="upload-label">
+                        <div class="upload-icon">📤</div>
+                        <span class="upload-text">點擊或拖曳上傳 CSV 檔案</span>
+                        <span class="upload-subtitle">讓我們開始奇妙的抽獎之旅吧！</span>
+                        <input type="file" id="fileInput" accept=".csv" class="hidden-input">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings-card">
+                <div class="settings-row">
+                    <label class="checkbox-label remove-winner-label">
+                        <input type="checkbox" id="removeWinnerCheckbox" checked>
+                        <span>抽中後從名單中移除</span>
+                    </label>
+
+                    <label class="checkbox-label filter-duplicates-label">
+                        <input type="checkbox" id="filterDuplicatesCheckbox">
+                        <span>過濾重複資料</span>
+                    </label>
+
+                    <select id="nameFieldSelect" class="name-field-select hidden">
+                    </select>
+                </div>
+
+                <!-- Draw Count Setting -->
+                <div class="draw-count-row">
+                    <label class="draw-count-label">
+                        <span>抽獎人數：</span>
+                        <input type="number" id="drawCountInput" min="1" max="100" value="1" class="draw-count-input">
+                        <span class="draw-count-unit">人</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Loading Message -->
+            <div id="loadingMessage" class="loading-message hidden">
+                檔案處理中...請稍等 ⌛
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden">
+            </div>
+
+            <!-- Participants Info -->
+            <div id="participantsInfo" class="participants-info hidden">
+                <div class="participants-content">
+                    <span class="gift-icon">🎁</span>
+                    <p id="participantsText"></p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="drawButton" class="draw-button" disabled>
+                    開始抽獎
+                </button>
+                <button id="resetButton" class="reset-button hidden">
+                    重新開始
+                </button>
+            </div>
+
+            <!-- Drawing Animation -->
+            <div id="drawingAnimation" class="drawing-animation hidden">
+                <div class="dice">🎲</div>
+                <p>抽獎中...請稍候</p>
+            </div>
+
+            <!-- Winner Display -->
+            <div id="winnerDisplay" class="winner-display hidden">
+                <div class="winner-card">
+                    <div class="winner-header">
+                        <span class="crown">👑</span>
+                        <h2 id="winnerTitle">🎉 恭喜中獎！</h2>
+                        <span class="crown">👑</span>
+                    </div>
+                    <div id="winnerInfo" class="winner-info">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Winners History -->
+            <div id="winnersHistory" class="winners-history hidden">
+                <div class="history-header">
+                    <span class="award">🏆</span>
+                    <h3>歷史中獎紀錄</h3>
+                    <span class="award">🏆</span>
+                </div>
+                <div id="historyGrid" class="history-grid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
